@@ -5,6 +5,9 @@
  * Uso:
  *   import { huModules } from '../scenarios/index.js';
  *   const opts = buildOptions(huModules, 'load');
+ *
+ * Para ejecutar un solo escenario:
+ *   k6 run tests/load.test.js -e SCENARIO=hu005
  */
 
 export const SUMMARY_TREND_STATS = ['avg', 'p(90)', 'p(95)', 'p(99)', 'max'];
@@ -27,6 +30,7 @@ const PROFILE_THRESHOLDS = {
 export function buildOptions(huModules, profile) {
   const scenarios = {};
   const thresholds = Object.assign({}, PROFILE_THRESHOLDS[profile] || PROFILE_THRESHOLDS.load);
+  const only = __ENV.SCENARIO;  // -e SCENARIO=hu004
 
   for (const hu of huModules) {
     const { meta } = hu;
@@ -34,6 +38,7 @@ export function buildOptions(huModules, profile) {
     if (!profileConfig) continue;
 
     const key = meta.id;
+    if (only && key !== only) continue;
 
     if (profileConfig.executor === 'shared-iterations') {
       scenarios[key] = {
@@ -75,9 +80,11 @@ export function buildOptions(huModules, profile) {
  */
 export function aggregateSetupNeeds(huModules, profile) {
   const needs = {};
+  const only = __ENV.SCENARIO;
 
   for (const hu of huModules) {
     const { meta } = hu;
+    if (only && meta.id !== only) continue;
     const huNeeds = meta.setupNeeds[profile];
     if (!huNeeds) continue;
 
