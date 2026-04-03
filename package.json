@@ -1,0 +1,14 @@
+﻿{
+  "name": "prop-tech-mvp-k6",
+  "version": "1.0.0",
+  "description": "Pruebas de rendimiento con k6 — PropTech MVP (HU004, HU005)",
+  "scripts": {
+    "smoke":  "k6 run tests/smoke.test.js",
+    "load":   "k6 run tests/load.test.js",
+    "stress": "k6 run tests/stress.test.js",
+    "soak":   "k6 run tests/soak.test.js",
+    "load:staging":   "k6 run tests/load.test.js -e ENV=staging",
+    "stress:staging": "k6 run tests/stress.test.js -e ENV=staging",
+    "soak:staging":   "k6 run tests/soak.test.js -e ENV=staging"
+  }
+}

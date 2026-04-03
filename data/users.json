@@ -1,0 +1,20 @@
+﻿{
+  "landlord": {
+    "name": "Arrendador K6",
+    "email": "landlord.k6@test.com",
+    "password": "K6Pass1234!",
+    "phone": "3101234567",
+    "documentType": "CC",
+    "documentId": "1000000001",
+    "role": "LANDLORD"
+  },
+  "tenant": {
+    "name": "Arrendatario K6",
+    "email": "tenant.k6@test.com",
+    "password": "K6Pass1234!",
+    "phone": "3209876543",
+    "documentType": "CC",
+    "documentId": "1000000002",
+    "role": "TENANT"
+  }
+}

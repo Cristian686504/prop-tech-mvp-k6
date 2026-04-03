@@ -1,0 +1,11 @@
+﻿# Resultados de k6
+*.json.gz
+summary.json
+results/
+
+# Node
+node_modules/
+
+# IDEs
+.vscode/
+.idea/
