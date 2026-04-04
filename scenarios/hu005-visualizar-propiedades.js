@@ -1,5 +1,5 @@
 /**
- * HU005 — Visualizar Propiedades (TC-060)
+ * HU005 — Visualizar Propiedades (TC-059)
  *
  * GET /api/properties
  * Consulta el listado de propiedades disponibles.
@@ -16,7 +16,7 @@ const requests = new Counter('hu005_requests');
 export const meta = {
   id: 'hu005',
   name: 'Visualizar Propiedades',
-  testCase: 'TC-060',
+  testCase: 'TC-059',
   profiles: {
     smoke: { executor: 'shared-iterations', vus: 1, iterations: 1 },
     load: {

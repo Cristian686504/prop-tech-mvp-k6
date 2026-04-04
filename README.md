@@ -5,7 +5,7 @@ Pruebas de rendimiento con **k6** para el MVP de PropTech. Cubre las historias d
 | Escenario | Historia | Caso de prueba | Endpoint |
 |-----------|----------|----------------|----------|
 | `hu004` | Publicar Propiedad | TC-056 | `POST /api/properties` |
-| `hu005` | Visualizar Propiedades | TC-060 | `GET /api/properties` |
+| `hu005` | Visualizar Propiedades | TC-059 | `GET /api/properties` |
 
 ---
 
