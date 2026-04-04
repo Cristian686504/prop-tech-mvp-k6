@@ -4,7 +4,7 @@
 // Por defecto usa 'local'.
 
 const environments = {
-  local:      'http://172.27.31.64:8080', // Esta es la ip de wsl, que es donde corre el backend. Cambiar si se usa otro entorno.
+  local:      'http://localhost:8080', // Esta es la ip de wsl, que es donde corre el backend. Cambiar si se usa otro entorno.
   staging:    'https://staging-api.example.com',
   production: 'https://api.example.com',
 };
