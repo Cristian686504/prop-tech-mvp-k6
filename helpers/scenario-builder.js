@@ -95,3 +95,29 @@ export function aggregateSetupNeeds(huModules, profile) {
 
   return needs;
 }
+
+/**
+ * Agrega las necesidades de credenciales (credentialNeeds) de todos los módulos HU.
+ * Retorna el máximo requerido por rol para provisionCredentials.
+ *
+ * @param {Array}  huModules  Array de módulos HU
+ * @param {string} profile    Perfil de prueba
+ * @returns {object}          Ej: { TENANT: 100 }
+ */
+export function aggregateCredentialNeeds(huModules, profile) {
+  const needs = {};
+  const only = __ENV.SCENARIO;
+
+  for (const hu of huModules) {
+    const { meta } = hu;
+    if (only && meta.id !== only) continue;
+    const huNeeds = meta.credentialNeeds?.[profile];
+    if (!huNeeds) continue;
+
+    for (const role of Object.keys(huNeeds)) {
+      needs[role] = Math.max(needs[role] || 0, huNeeds[role]);
+    }
+  }
+
+  return needs;
+}
