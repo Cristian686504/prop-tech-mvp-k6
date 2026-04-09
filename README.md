@@ -2,10 +2,12 @@
 
 Pruebas de rendimiento con **k6** para el MVP de PropTech. Cubre las historias de usuario:
 
-| Escenario | Historia | Caso de prueba | Endpoint |
-|-----------|----------|----------------|----------|
-| `hu004` | Publicar Propiedad | TC-056 | `POST /api/properties` |
-| `hu005` | Visualizar Propiedades | TC-059 | `GET /api/properties` |
+| Escenario | Historia | Endpoint |
+|-----------|----------|----------|
+| `hu001` | Registro de Usuario | `POST /api/auth/register` |
+| `hu003` | Inicio de Sesión | `POST /api/auth/login` |
+| `hu004` | Publicar Propiedad | `POST /api/properties` |
+| `hu005` | Visualizar Propiedades | `GET /api/properties` |
 
 ---
 

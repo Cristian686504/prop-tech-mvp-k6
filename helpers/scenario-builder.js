@@ -67,6 +67,7 @@ export function buildOptions(huModules, profile) {
     scenarios,
     thresholds,
     summaryTrendStats: SUMMARY_TREND_STATS,
+    setupTimeout: '10m',
   };
 }
 
